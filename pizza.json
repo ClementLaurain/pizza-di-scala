@@ -1,20 +1,20 @@
 {
   "fr": {
-    "nom": "Rose",
-    "description": "Base tomate crémée, Mozzarella, Mortadelle, Radis Meat, Burrata, Éclats de Pistache, Crème Balsamique Framboise",
-    "prix": "",
+    "nom": "La Mer'Noël",
+    "description": "Fondue de poireaux au Champagne, St Jacques fraîches, Crevettes roses, Caviar de citron, Fleur de Sel, Ciboulette",
+    "prix": "15,00 €",
     "image": "gallery_création_du chef/pizza_moment.jpg"
   },
   "en": {
-    "nom": "Rose",
-    "description": "Creamy tomato base, Mozzarella, Mortadella, Radish meat, Burrata, Pistachio shards, Raspberry balsamic cream",
-    "prix": "",
+    "nom": "La Mer'Noël",
+    "description": "Champagne leek fondue, Fresh scallops, Pink shrimp, Lemon caviar, Fleur de Sel, Chives",
+    "prix": "15.00 €",
     "image": "gallery_création_du chef/pizza_moment.jpg"
   },
   "de": {
-    "nom": "Rose",
-    "description": "Cremige Tomatenbasis, Mozzarella, Mortadelle, Radieschenfleisch, Burrata, Pistachienstücke, Himbeer-Balsamico-Creme",
-    "prix": "",
+    "nom": "La Mer'Noël",
+    "description": "Champagner-Lauch-Fondue, Frische Jakobsmuscheln, Rosa Garnelen, Zitronenkaviar, Fleur de Sel, Schnittlauch",
+    "prix": "15,00 €",
     "image": "gallery_création_du chef/pizza_moment.jpg"
   }
 }
