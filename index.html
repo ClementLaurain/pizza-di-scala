@@ -168,6 +168,40 @@
       color: white;
       border-bottom-color: white;
   }
+
+  /* FERMETURE EXCEPTIONNELLE : retirer ce bloc pour supprimer la fenêtre */
+  .closure-dialog {
+    width: min(90vw, 32rem);
+    max-width: none;
+    margin: auto;
+    padding: 2.5rem;
+    border: 1px solid var(--or);
+    border-radius: 1.25rem;
+    background: var(--creme);
+    color: var(--brun);
+    text-align: center;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  }
+  .closure-dialog::backdrop { background: rgba(26, 18, 9, 0.72); }
+  .closure-dialog h2 {
+    margin-bottom: 1rem;
+    color: var(--rouge);
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.6rem, 5vw, 2.2rem);
+  }
+  .closure-dialog p { margin-bottom: 1.5rem; line-height: 1.7; }
+  .closure-dialog button {
+    border: 0;
+    border-radius: 999px;
+    padding: 0.7rem 1.5rem;
+    background: var(--or);
+    color: var(--brun);
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .closure-dialog button:hover { background: var(--rouge); color: var(--blanc); }
+
   /* RESPONSIVE */
   @media (max-width: 1024px) {
     nav { padding: 0.75rem 2rem; }
@@ -246,6 +280,13 @@
  
 </head>
 <body>
+
+<!-- FERMETURE EXCEPTIONNELLE : retirer ce bloc et son initialisation JavaScript pour supprimer la fenêtre -->
+<dialog class="closure-dialog" id="closure-dialog" aria-labelledby="closure-title">
+  <h2 id="closure-title" data-i18n="closure.title">Fermeture exceptionnelle</h2>
+  <p data-i18n="closure.message">Le restaurant sera fermé du 21 décembre au 4 janvier inclus. Nous vous souhaitons de très belles fêtes !</p>
+  <button type="button" data-i18n="closure.close">Fermer</button>
+</dialog>
 
 <nav>
   <div class="nav-logo">
@@ -478,6 +519,9 @@
 <script>
   const translations = {
     fr: {
+      'closure.title': 'Fermeture exceptionnelle',
+      'closure.message': 'Le restaurant sera fermé du 21 décembre au 4 janvier inclus. Nous vous souhaitons de très belles fêtes !',
+      'closure.close': 'Fermer',
       'nav.about': 'À propos',
       'nav.gallery': 'Galerie',
       'nav.menu': 'Menu',
@@ -550,6 +594,9 @@
       'contact.location2': '67310 Scharrachbergheim-Irmstett'
     },
     en: {
+      'closure.title': 'Temporary closure',
+      'closure.message': 'The restaurant will be closed from December 21 through January 4 inclusive. We wish you a wonderful holiday season!',
+      'closure.close': 'Close',
       'nav.about': 'About',
       'nav.gallery': 'Gallery',
       'nav.menu': 'Menu',
@@ -622,6 +669,9 @@
       'contact.location2': '67310 Scharrachbergheim-Irmstett'
     },
     de: {
+      'closure.title': 'Vorübergehende Schließung',
+      'closure.message': 'Das Restaurant ist vom 21. Dezember bis einschließlich 4. Januar geschlossen. Wir wünschen Ihnen schöne Feiertage!',
+      'closure.close': 'Schließen',
       'nav.about': 'Über uns',
       'nav.gallery': 'Galerie',
       'nav.menu': 'Speisekarte',
@@ -710,6 +760,11 @@
   const languageSelect = document.getElementById('language-select');
   languageSelect.addEventListener('change', event => applyLanguage(event.target.value));
   applyLanguage(languageSelect.value);
+
+  // FERMETURE EXCEPTIONNELLE : retirer ce bloc avec le dialogue pour supprimer la fenêtre.
+  const closureDialog = document.getElementById('closure-dialog');
+  closureDialog.showModal();
+  closureDialog.querySelector('button').addEventListener('click', () => closureDialog.close());
 
   const hamburger = document.getElementById('hamburger');
   const navLinks = document.querySelector('.nav-links');
